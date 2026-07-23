@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens de Axlsorios — ver design/README.md (handoff).
+ * Sistema de dos acentos: coral (#D9636B) + dorado (#C9A96A). No agregar otros acentos.
+ */
+@theme {
+	/* Fondos y superficies */
+	--color-cream: #fbf6f1;
+	--color-surface: #ffffff;
+
+	/* Texto */
+	--color-ink: #241f23;
+	--color-ink-soft: #2e2a2e;
+	--color-muted: #6b6570;
+
+	/* Acento primario (coral): CTAs, precios, estados activos */
+	--color-coral: #d9636b;
+	--color-coral-dark: #b94a57;
+	--color-coral-tint: #f7dee1;
+
+	/* Acento secundario (dorado/latón): kickers, destacados, cifras */
+	--color-gold: #c9a96a;
+	--color-gold-text: #a8823f;
+
+	/* Tintes por categoría */
+	--color-tint-tazas: #f7dee1;
+	--color-tint-cuadros: #f3e7d6;
+	--color-tint-lapiceros: #e4e9dd;
+	--color-tint-corporativo: #e3e6f3;
+
+	/* Bordes y secciones oscuras */
+	--color-border: #ece3da;
+	--color-dark: #2e2a2e;
+	--color-dark-deep: #241f23;
+	--color-dark-surface: #3a3540;
+	--color-muted-on-dark: #c9c1bb;
+
+	/* Estados de pedidos (admin) */
+	--color-status-pendiente-bg: #fcefd8;
+	--color-status-pendiente-text: #9a6a1a;
+	--color-status-enviado-bg: #e3e9f7;
+	--color-status-enviado-text: #3b5aa6;
+	--color-status-entregado-bg: #e4efe0;
+	--color-status-entregado-text: #3e7a3c;
+	--color-status-error-bg: #f7dee1;
+	--color-status-error-text: #b94a57;
+
+	/* Tipografía */
+	--font-display: var(--font-playfair);
+	--font-sans: var(--font-nunito-sans);
+	--font-mono: var(--font-jetbrains-mono);
+
+	/* Sombras del handoff */
+	--shadow-card-hover: 0 22px 42px rgba(46, 42, 46, 0.09);
+	--shadow-cta: 0 9px 22px rgba(217, 99, 107, 0.28);
+	--shadow-drawer: -12px 0 40px rgba(0, 0, 0, 0.14);
+}
+
+body {
+	background: var(--color-cream);
+	color: var(--color-ink-soft);
+	font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	color: var(--color-ink);
+}
+
+@keyframes fadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(28px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes modalIn {
+	from {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes marquee {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}

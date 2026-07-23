@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #FBF6F1; }
+    * { box-sizing: border-box; }
+    ::selection { background: #F7DEE1; color: #B94A57; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  </style>
+</helmet>
+
+<div style="font-family: 'Nunito Sans', sans-serif; background: #FBF6F1; color: #2E2A2E; min-height: 100vh; overflow-x: hidden;" data-screen-label="Tienda">
+
+  <!-- HEADER -->
+  <header style="position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid #ECE3DA; display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; gap: 20px; flex-wrap: wrap;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <img src="assets/logo.png" alt="Axlsorios" style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0;" />
+      <span style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 23px; color: #D9636B; letter-spacing: 0.01em;">axlsorios</span>
+    </div>
+    <nav style="display: flex; align-items: center; gap: 28px; font-weight: 700; font-size: 15px; color: #4A5060;">
+      <a href="#top" style="color: #4A5060; text-decoration: none; transition: color 0.25s ease;" style-hover="color: #D9636B;">Inicio</a>
+      <a href="#catalogo" style="color: #4A5060; text-decoration: none; transition: color 0.25s ease;" style-hover="color: #D9636B;">Catálogo</a>
+      <a href="#nosotros" style="color: #4A5060; text-decoration: none; transition: color 0.25s ease;" style-hover="color: #D9636B;">Nosotros</a>
+      <a href="#contacto" style="color: #4A5060; text-decoration: none; transition: color 0.25s ease;" style-hover="color: #D9636B;">Contacto</a>
+    </nav>
+    <button onClick="{{ toggleCart }}" style="position: relative; display: flex; align-items: center; gap: 8px; background: #FBF6F1; border: 1px solid #ECE3DA; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 14px; color: #2E2A2E; cursor: pointer; transition: all 0.25s ease;" style-hover="background: #F7DEE1; border-color: #F0C7CC; transform: translateY(-1px);">
+      <span>🛍 Carrito</span>
+      <sc-if value="{{ cartCount }}" hint-placeholder-val="{{ 0 }}">
+        <span style="background: #D9636B; color: #fff; font-size: 12px; font-weight: 800; border-radius: 999px; min-width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; padding: 0 5px;">{{ cartCount }}</span>
+      </sc-if>
+    </button>
+  </header>
+
+  <sc-if value="{{ showCatalogView }}" hint-placeholder-val="{{ true }}">
+  <!-- HERO -->
+  <section id="top" style="display: flex; align-items: center; gap: 48px; padding: 72px 48px; max-width: 1280px; margin: 0 auto; flex-wrap: wrap;">
+    <div style="flex: 1 1 420px; min-width: 320px;">
+      <span style="display: inline-block; background: transparent; border: 1px solid #C9A96A; color: #A8823F; font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 16px; border-radius: 999px; margin-bottom: 22px; white-space: nowrap; animation: fadeUp 0.7s ease both;">Souvenirs · Arte · Estilo</span>
+      <h1 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 52px; line-height: 1.12; margin: 0 0 10px; color: #241F23; text-wrap: pretty; animation: fadeUp 0.7s ease 0.1s both;">Regalos con dedicatoria, hechos para ti</h1>
+      <div style="width: 56px; height: 3px; background: #C9A96A; margin: 0 0 22px; animation: fadeUp 0.7s ease 0.18s both;"></div>
+      <p style="font-size: 18px; line-height: 1.6; color: #6B6570; margin: 0 0 32px; max-width: 480px; animation: fadeUp 0.7s ease 0.22s both;">Tazas, cuadros y lapiceros personalizados en Lima y todo el Perú. Ideales para regalar o para tu empresa.</p>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.32s both;">
+        <a href="#catalogo" style="background: #D9636B; color: #fff; font-weight: 800; font-size: 15px; padding: 15px 28px; border-radius: 12px; text-decoration: none; display: inline-block; transition: all 0.3s ease; box-shadow: 0 8px 20px rgba(217,99,107,0.25);" style-hover="background: #B94A57; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(217,99,107,0.35);">Ver catálogo</a>
+        <a href="#contacto" style="background: transparent; color: #2E2A2E; font-weight: 800; font-size: 15px; padding: 15px 28px; border-radius: 12px; text-decoration: none; border: 1px solid #ECE3DA; display: inline-block; transition: all 0.3s ease;" style-hover="border-color: #D9636B; color: #D9636B; transform: translateY(-2px);">Pedido corporativo</a>
+      </div>
+    </div>
+    <div style="flex: 1 1 380px; min-width: 300px; aspect-ratio: 4/3; border-radius: 24px; background: #F7DEE1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 1px solid #F0C7CC; animation: fadeUp 0.8s ease 0.15s both;">
+      <div style="display: flex; gap: 20px; font-size: 44px;">☕🖼️✒️</div>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B94A57; text-align: center; padding: 0 20px;">foto: producto destacado</span>
+    </div>
+  </section>
+
+  <!-- CATEGORY STRIP -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 0 48px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+    <sc-for list="{{ categoryCards }}" as="cat" hint-placeholder-count="4">
+      <button onClick="{{ cat.onClick }}" style="text-align: left; cursor: pointer; background: #fff; border: 1px solid #ECE3DA; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; transition: all 0.35s cubic-bezier(0.22,1,0.36,1);" style-hover="border-color: #D9636B; transform: translateY(-6px); box-shadow: 0 20px 40px rgba(46,42,46,0.1);">
+        <span style="width: 40px; height: 40px; border-radius: 12px; background: {{ cat.color }}; display: flex; align-items: center; justify-content: center; font-size: 18px;">{{ cat.emoji }}</span>
+        <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: #2E2A2E;">{{ cat.label }}</span>
+        <span style="font-size: 13px; color: #6B6570;">{{ cat.count }} productos</span>
+      </button>
+    </sc-for>
+  </section>
+
+  <!-- CATALOGO -->
+  <section id="catalogo" style="max-width: 1280px; margin: 0 auto; padding: 0 48px 96px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 28px;">
+      <h2 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 32px; margin: 0; color: #241F23;">Catálogo</h2>
+      <select onChange="{{ onSortChange }}" value="{{ sort }}" style="border: 1px solid #ECE3DA; border-radius: 10px; padding: 10px 14px; font-weight: 700; font-size: 14px; color: #2E2A2E; background: #fff;">
+        <option value="destacados">Destacados</option>
+        <option value="precio-asc">Precio: menor a mayor</option>
+        <option value="precio-desc">Precio: mayor a menor</option>
+      </select>
+    </div>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px;">
+      <sc-for list="{{ filterChips }}" as="chip" hint-placeholder-count="5">
+        <button onClick="{{ chip.onClick }}" style="cursor: pointer; border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 14px; border: 1px solid {{ chip.borderColor }}; background: {{ chip.bg }}; color: {{ chip.color }}; transition: all 0.25s ease;">{{ chip.label }}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px;">
+      <sc-for list="{{ filteredProducts }}" as="p" hint-placeholder-count="6">
+        <div style="background: #fff; border: 1px solid #ECE3DA; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; transition: all 0.35s cubic-bezier(0.22,1,0.36,1);" style-hover="transform: translateY(-6px); box-shadow: 0 24px 44px rgba(46,42,46,0.1); border-color: #F0C7CC;">
+          <div onClick="{{ p.onView }}" style="cursor: pointer; position: relative; width: 100%; aspect-ratio: 1/1; border-radius: 14px; background: {{ p.categoryColor }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; text-align: center;">
+            <span style="font-size: 40px;">{{ p.categoryEmoji }}</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #B94A57; opacity: 0.8;">foto: producto</span>
+            <span style="position: absolute; top: 10px; left: 10px; background: #2E2A2E; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;">{{ p.tag }}</span>
+          </div>
+          <div onClick="{{ p.onView }}" style="cursor: pointer; flex: 1; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #2E2A2E; line-height: 1.3;">{{ p.name }}</span>
+            <span style="font-size: 13px; color: #6B6570; line-height: 1.4;">{{ p.desc }}</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto;">
+            <span style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 18px; color: #2E2A2E;">{{ p.priceLabel }}</span>
+            <button onClick="{{ p.onAdd }}" style="cursor: pointer; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 800; font-size: 13px; background: {{ p.addBg }}; color: {{ p.addColor }};">{{ p.addLabel }}</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+      <p style="text-align: center; color: #6B6570; padding: 48px 0;">No hay productos en esta categoría todavía.</p>
+    </sc-if>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros" style="background: #fff; border-top: 1px solid #ECE3DA; border-bottom: 1px solid #ECE3DA;">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 72px 48px; display: flex; gap: 48px; align-items: center; flex-wrap: wrap;">
+      <div style="flex: 1 1 380px; min-width: 300px; aspect-ratio: 4/3; border-radius: 24px; background: #F3E7D6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; order: 2;">
+        <div style="font-size: 44px;">🤝</div>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B94A57; text-align: center; padding: 0 20px;">foto: taller / equipo axlsorios</span>
+      </div>
+      <div style="flex: 1 1 380px; min-width: 300px;">
+        <h2 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 32px; margin: 0 0 16px; color: #241F23;">Hecho a mano, pensado para regalar</h2>
+        <p style="font-size: 16px; line-height: 1.7; color: #6B6570; margin: 0 0 16px;">Cada pieza se personaliza con tu dedicatoria, foto o logo. Trabajamos con emprendedores, familias y empresas en todo el Perú.</p>
+        <div style="display: flex; gap: 32px; flex-wrap: wrap; margin-top: 24px;">
+          <div><div style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 28px; color: #C9A96A;">+2,500</div><div style="font-size: 13px; color: #6B6570; font-weight: 700;">pedidos entregados</div></div>
+          <div><div style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 28px; color: #C9A96A;">24</div><div style="font-size: 13px; color: #6B6570; font-weight: 700;">regiones con envío</div></div>
+          <div><div style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 28px; color: #C9A96A;">4.9★</div><div style="font-size: 13px; color: #6B6570; font-weight: 700;">calificación promedio</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- PRODUCT PAGE -->
+  <sc-if value="{{ showProductPage }}" hint-placeholder-val="{{ false }}">
+  <section style="max-width: 1100px; margin: 0 auto; padding: 48px 48px 96px;">
+    <button onClick="{{ backToCatalog }}" style="background: none; border: none; cursor: pointer; font-weight: 700; font-size: 14px; color: #6B6570; padding: 0; margin-bottom: 28px; display: flex; align-items: center; gap: 6px;" style-hover="color: #D9636B;">← Volver al catálogo</button>
+
+    <div style="display: flex; gap: 48px; flex-wrap: wrap; margin-bottom: 64px;">
+      <div style="flex: 1 1 380px; min-width: 300px; aspect-ratio: 1/1; border-radius: 24px; background: {{ selectedProduct.categoryColor }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; animation: fadeUp 0.5s ease both;">
+        <div style="font-size: 72px;">{{ selectedProduct.categoryEmoji }}</div>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B94A57; opacity: 0.8;">foto: producto</span>
+      </div>
+      <div style="flex: 1 1 380px; min-width: 300px; animation: fadeUp 0.5s ease 0.08s both;">
+        <span style="display: inline-block; background: #2E2A2E; color: #fff; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;">{{ selectedProduct.tag }}</span>
+        <h1 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 34px; margin: 0 0 14px; color: #241F23; line-height: 1.2;">{{ selectedProduct.name }}</h1>
+        <div style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 26px; color: #D9636B; margin-bottom: 18px;">{{ selectedProduct.priceLabel }}</div>
+        <p style="font-size: 16px; line-height: 1.7; color: #6B6570; margin: 0 0 28px;">{{ selectedProduct.desc }} Personalizamos tu pedido con dedicatoria, nombre o logo — cuéntanos los detalles al confirmar tu compra.</p>
+
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+          <div style="display: flex; align-items: center; gap: 10px; border: 1px solid #ECE3DA; border-radius: 10px; padding: 6px 10px;">
+            <button onClick="{{ decreaseDetailQty }}" style="width: 30px; height: 30px; border-radius: 6px; border: none; background: #FBF6F1; cursor: pointer; font-weight: 700; font-size: 15px;">−</button>
+            <span style="font-weight: 700; font-size: 15px; min-width: 20px; text-align: center;">{{ detailQty }}</span>
+            <button onClick="{{ increaseDetailQty }}" style="width: 30px; height: 30px; border-radius: 6px; border: none; background: #FBF6F1; cursor: pointer; font-weight: 700; font-size: 15px;">+</button>
+          </div>
+          <button onClick="{{ addSelectedToCart }}" style="flex: 1; background: #D9636B; color: #fff; border: none; border-radius: 12px; padding: 14px 22px; font-weight: 800; font-size: 15px; cursor: pointer; transition: all 0.25s ease; box-shadow: 0 8px 20px rgba(217,99,107,0.25);" style-hover="background: #B94A57; transform: translateY(-1px);">Agregar al carrito</button>
+        </div>
+        <div style="font-size: 14px; color: #4A5060; font-weight: 700; margin-bottom: 14px;">Subtotal ({{ detailQty }} unid.): <span style="color: #2E2A2E;">{{ selectedProduct.subtotalLabel }}</span></div>
+        <div style="font-size: 13px; color: #6B6570; font-weight: 700;">✓ Personalizable · ✓ Envío a todo el Perú</div>
+      </div>
+    </div>
+
+    <div>
+      <h2 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 22px; margin: 0 0 20px; color: #241F23;">También te puede interesar</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+        <sc-for list="{{ relatedProducts }}" as="rp" hint-placeholder-count="3">
+          <div onClick="{{ rp.onView }}" style="cursor: pointer; background: #fff; border: 1px solid #ECE3DA; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: all 0.3s ease;" style-hover="transform: translateY(-4px); box-shadow: 0 16px 32px rgba(46,42,46,0.08);">
+            <div style="aspect-ratio: 1/1; border-radius: 10px; background: {{ rp.categoryColor }}; display: flex; align-items: center; justify-content: center; font-size: 30px;">{{ rp.categoryEmoji }}</div>
+            <span style="font-weight: 700; font-size: 14px;">{{ rp.name }}</span>
+            <span style="font-weight: 800; font-size: 14px; color: #2E2A2E;">{{ rp.priceLabel }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- FOOTER -->
+  <footer id="contacto" style="background: #2E2A2E; color: #F4EDE7;">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 64px 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+          <img src="assets/logo.png" alt="Axlsorios" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover;" />
+          <span style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 18px; color: #fff;">axlsorios</span>
+        </div>
+        <p style="font-size: 14px; color: #C9C1BB; line-height: 1.6; max-width: 260px;">Souvenirs, arte y estilo personalizados, hechos en Perú con dedicatoria.</p>
+      </div>
+      <div>
+        <div style="font-weight: 800; font-size: 14px; margin-bottom: 14px; color: #fff;">Contacto</div>
+        <div style="font-size: 14px; color: #C9C1BB; line-height: 2;">WhatsApp: 987 654 321<br/>hola@axlsorios.pe<br/>Surco, Lima, Perú</div>
+      </div>
+      <div>
+        <div style="font-weight: 800; font-size: 14px; margin-bottom: 14px; color: #fff;">Pagos y envíos</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <sc-for list="{{ paymentBadges }}" as="badge" hint-placeholder-count="6">
+            <span style="background: #3A3540; color: #F4EDE7; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 8px;">{{ badge }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight: 800; font-size: 14px; margin-bottom: 14px; color: #fff;">Síguenos</div>
+        <div style="display: flex; gap: 12px;">
+          <a href="#" style="width: 36px; height: 36px; border-radius: 999px; background: #3A3540; display: flex; align-items: center; justify-content: center; color: #F4EDE7; text-decoration: none; font-size: 14px;">IG</a>
+          <a href="#" style="width: 36px; height: 36px; border-radius: 999px; background: #3A3540; display: flex; align-items: center; justify-content: center; color: #F4EDE7; text-decoration: none; font-size: 14px;">FB</a>
+          <a href="#" style="width: 36px; height: 36px; border-radius: 999px; background: #3A3540; display: flex; align-items: center; justify-content: center; color: #F4EDE7; text-decoration: none; font-size: 14px;">TT</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top: 1px solid #3A3540; padding: 20px 48px; text-align: center; font-size: 13px; color: #9B938D;">© 2026 Axlsorios. Todos los derechos reservados.</div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div onClick="{{ closeCart }}" style="position: fixed; inset: 0; background: rgba(36,31,35,0.5); backdrop-filter: blur(3px); z-index: 60; opacity: {{ cartOverlayOpacity }}; pointer-events: {{ cartPointerEvents }}; transition: opacity 0.3s ease;"></div>
+  <aside style="position: fixed; top: 0; right: 0; bottom: 0; width: 420px; max-width: 92vw; background: #fff; z-index: 61; transform: {{ cartTransform }}; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(0,0,0,0.14);">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 22px 24px; border-bottom: 1px solid #ECE3DA;">
+      <span style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px;">Tu carrito</span>
+      <button onClick="{{ closeCart }}" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #6B6570;">✕</button>
+    </div>
+    <div style="flex: 1; overflow-y: auto; padding: 16px 24px; display: flex; flex-direction: column; gap: 16px;">
+      <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ true }}">
+        <div style="text-align: center; color: #6B6570; padding: 48px 0; font-size: 14px;">Tu carrito está vacío.<br/>Explora el catálogo para agregar productos.</div>
+      </sc-if>
+      <sc-for list="{{ cartEntries }}" as="entry" hint-placeholder-count="0">
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div style="width: 64px; height: 64px; border-radius: 10px; flex-shrink: 0; background: repeating-linear-gradient(135deg, #F7DEE1, #F7DEE1 8px, #FBF6F1 8px, #FBF6F1 16px);"></div>
+          <div style="flex: 1; min-width: 0;">
+            <div style="font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ entry.name }}</div>
+            <div style="font-size: 13px; color: #6B6570; margin-top: 2px;">{{ entry.priceLabel }}</div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+              <button onClick="{{ entry.onDecrease }}" style="width: 24px; height: 24px; border-radius: 6px; border: 1px solid #ECE3DA; background: #fff; cursor: pointer; font-weight: 700;">−</button>
+              <span style="font-size: 13px; font-weight: 700; min-width: 16px; text-align: center;">{{ entry.qty }}</span>
+      <button onClick="{{ entry.onIncrease }}" style="width: 24px; height: 24px; border-radius: 6px; border: 1px solid #ECE3DA; background: #fff; cursor: pointer; font-weight: 700;">+</button>
+              <button onClick="{{ entry.onRemove }}" style="margin-left: auto; background: none; border: none; color: #B94A57; font-size: 12px; font-weight: 700; cursor: pointer;">Quitar</button>
+            </div>
+          </div>
+          <div style="font-weight: 800; font-size: 14px; white-space: nowrap;">{{ entry.lineTotalLabel }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="border-top: 1px solid #ECE3DA; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 15px;">
+        <span>Subtotal</span><span>{{ subtotalLabel }}</span>
+      </div>
+      <button onClick="{{ openCheckout }}" disabled="{{ cartEmpty }}" style="background: {{ checkoutBtnBg }}; color: #fff; border: none; border-radius: 12px; padding: 15px; font-weight: 800; font-size: 15px; cursor: {{ checkoutBtnCursor }}; transition: all 0.25s ease;" style-hover="transform: translateY(-1px);">Proceder al pago</button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <sc-if value="{{ checkoutOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; background: rgba(36,31,35,0.6); backdrop-filter: blur(4px); z-index: 70; display: flex; align-items: center; justify-content: center; padding: 24px;">
+      <div style="background: #fff; border-radius: 20px; max-width: 520px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 32px; animation: modalIn 0.35s cubic-bezier(0.22,1,0.36,1) both;">
+
+        <sc-if value="{{ orderPlaced }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align: center; padding: 20px 0;">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: #F7DEE1; color: #B94A57; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;">✓</div>
+            <h3 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 23px; margin: 0 0 8px;">¡Gracias por tu compra!</h3>
+            <p style="color: #6B6570; margin: 0 0 4px;">Pedido <strong style="color: #2E2A2E;">{{ orderNumber }}</strong> confirmado.</p>
+            <p style="color: #6B6570; font-size: 14px; margin: 0 0 24px;">{{ paymentInstructions }}</p>
+            <button onClick="{{ closeCheckout }}" style="background: #D9636B; color: #fff; border: none; border-radius: 12px; padding: 14px 24px; font-weight: 800; cursor: pointer;">Seguir comprando</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showCheckoutForm }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+            <h3 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 21px; margin: 0;">Finalizar pedido</h3>
+            <button onClick="{{ closeCheckout }}" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #6B6570;">✕</button>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div>
+              <label style="font-size: 13px; font-weight: 700; display: block; margin-bottom: 6px;">Nombre completo</label>
+              <input value="{{ form.name }}" onChange="{{ onNameChange }}" placeholder="Ej. María Torres" style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid {{ nameBorder }}; font-size: 14px; font-family: inherit;" />
+              <sc-if value="{{ errors.name }}" hint-placeholder-val="{{ false }}"><span style="color: #B94A57; font-size: 12px;">{{ errors.name }}</span></sc-if>
+            </div>
+            <div>
+              <label style="font-size: 13px; font-weight: 700; display: block; margin-bottom: 6px;">Teléfono / WhatsApp</label>
+              <input value="{{ form.phone }}" onChange="{{ onPhoneChange }}" placeholder="Ej. 987654321" style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid {{ phoneBorder }}; font-size: 14px; font-family: inherit;" />
+              <sc-if value="{{ errors.phone }}" hint-placeholder-val="{{ false }}"><span style="color: #B94A57; font-size: 12px;">{{ errors.phone }}</span></sc-if>
+            </div>
+
+            <div>
+              <label style="font-size: 13px; font-weight: 700; display: block; margin-bottom: 8px;">Tipo de entrega</label>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 10px 12px; border: 1px solid #ECE3DA; border-radius: 10px; cursor: pointer;">
+                  <input type="radio" name="delivery" checked="{{ deliveryIsLima }}" onChange="{{ onDeliveryLima }}" style="accent-color: #D9636B;" /> Delivery en Lima — S/ 10.00
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 10px 12px; border: 1px solid #ECE3DA; border-radius: 10px; cursor: pointer;">
+                  <input type="radio" name="delivery" checked="{{ deliveryIsProvincia }}" onChange="{{ onDeliveryProvincia }}" style="accent-color: #D9636B;" /> Envío a provincia (Olva/Shalom) — S/ 15.00
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 10px 12px; border: 1px solid #ECE3DA; border-radius: 10px; cursor: pointer;">
+                  <input type="radio" name="delivery" checked="{{ deliveryIsRecojo }}" onChange="{{ onDeliveryRecojo }}" style="accent-color: #D9636B;" /> Recojo en tienda (Surco) — Gratis
+                </label>
+              </div>
+            </div>
+
+            <sc-if value="{{ showAddressField }}" hint-placeholder-val="{{ true }}">
+              <div>
+                <label style="font-size: 13px; font-weight: 700; display: block; margin-bottom: 6px;">{{ addressLabel }}</label>
+                <input value="{{ form.address }}" onChange="{{ onAddressChange }}" placeholder="{{ addressPlaceholder }}" style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid {{ addressBorder }}; font-size: 14px; font-family: inherit;" />
+                <sc-if value="{{ errors.address }}" hint-placeholder-val="{{ false }}"><span style="color: #B94A57; font-size: 12px;">{{ errors.address }}</span></sc-if>
+              </div>
+            </sc-if>
+
+            <div>
+              <label style="font-size: 13px; font-weight: 700; display: block; margin-bottom: 8px;">Método de pago</label>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 10px 12px; border: 1px solid #ECE3DA; border-radius: 10px; cursor: pointer;">
+                  <input type="radio" name="payment" checked="{{ paymentIsYape }}" onChange="{{ onPaymentYape }}" style="accent-color: #D9636B;" /> Yape / Plin
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 10px 12px; border: 1px solid #ECE3DA; border-radius: 10px; cursor: pointer;">
+                  <input type="radio" name="payment" checked="{{ paymentIsTarjeta }}" onChange="{{ onPaymentTarjeta }}" style="accent-color: #D9636B;" /> Tarjeta (Visa / Mastercard)
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 10px 12px; border: 1px solid #ECE3DA; border-radius: 10px; cursor: {{ contraentregaCursor }}; opacity: {{ contraentregaOpacity }};">
+                  <input type="radio" name="payment" disabled="{{ contraentregaDisabled }}" checked="{{ paymentIsContraentrega }}" onChange="{{ onPaymentContraentrega }}" style="accent-color: #D9636B;" /> Contraentrega (solo Lima)
+                </label>
+              </div>
+            </div>
+
+            <div style="background: #FBF6F1; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 14px;">
+              <div style="display: flex; justify-content: space-between; color: #6B6570;"><span>Subtotal</span><span>{{ subtotalLabel }}</span></div>
+              <div style="display: flex; justify-content: space-between; color: #6B6570;"><span>Envío</span><span>{{ shippingLabel }}</span></div>
+              <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 16px; padding-top: 6px; border-top: 1px solid #ECE3DA; margin-top: 4px;"><span>Total</span><span>{{ totalLabel }}</span></div>
+            </div>
+
+            <button onClick="{{ submitOrder }}" style="background: #D9636B; color: #fff; border: none; border-radius: 12px; padding: 16px; font-weight: 800; font-size: 15px; cursor: pointer; transition: all 0.25s ease; box-shadow: 0 8px 20px rgba(217,99,107,0.25);" style-hover="background: #B94A57; transform: translateY(-1px);">Confirmar pedido</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const PRODUCTS = [
+  { id: 1, name: 'Taza "Eres mi persona favorita"', category: 'tazas', price: 29.9, tag: 'Personalizable', desc: 'Cerámica blanca 11oz con dedicatoria a color.' },
+  { id: 2, name: 'Taza mágica con foto', category: 'tazas', price: 34.9, tag: 'Personalizable', desc: 'Cambia de color con líquido caliente.' },
+  { id: 3, name: 'Taza pareja x2', category: 'tazas', price: 49.9, tag: 'Set x2', desc: 'Diseño a juego para regalar en pareja.' },
+  { id: 4, name: 'Cuadro familiar A4', category: 'cuadros', price: 45.0, tag: 'Personalizable', desc: 'Impresión + marco de madera, tu foto favorita.' },
+  { id: 5, name: 'Cuadro mapa de estrellas', category: 'cuadros', price: 59.0, tag: 'Personalizable', desc: 'El cielo de una fecha especial.' },
+  { id: 6, name: 'Cuadro frase motivacional', category: 'cuadros', price: 39.0, tag: 'Nuevo', desc: 'Tipografía minimalista, varios tamaños.' },
+  { id: 7, name: 'Lapicero grabado láser', category: 'lapiceros', price: 19.9, tag: 'Personalizable', desc: 'Metálico, grabado con nombre o logo.' },
+  { id: 8, name: 'Set lapicero + libreta', category: 'lapiceros', price: 38.0, tag: 'Set x2', desc: 'Ideal para regalo corporativo.' },
+  { id: 9, name: 'Lapicero ecológico bambú', category: 'lapiceros', price: 15.9, tag: 'Eco', desc: 'Cuerpo de bambú, tinta negra.' },
+  { id: 10, name: 'Kit corporativo 50 unid.', category: 'corporativo', price: 890.0, tag: 'Mayoreo', desc: 'Lapiceros grabados con el logo de tu empresa.' },
+  { id: 11, name: 'Tazas corporativas x25', category: 'corporativo', price: 650.0, tag: 'Mayoreo', desc: 'Merchandising para eventos y clientes.' },
+  { id: 12, name: 'Combo bienvenida empleado', category: 'corporativo', price: 45.0, tag: 'Mayoreo', desc: 'Taza + lapicero + libreta personalizados.' }
+];
+
+const CATEGORIES = [
+  { id: 'tazas', label: 'Tazas', emoji: '☕', color: '#F7DEE1' },
+  { id: 'cuadros', label: 'Cuadros', emoji: '🖼', color: '#F3E7D6' },
+  { id: 'lapiceros', label: 'Lapiceros', emoji: '✒️', color: '#E4E9DD' },
+  { id: 'corporativo', label: 'Corporativo', emoji: '🏢', color: '#E3E6F3' }
+];
+
+function formatPEN(n) {
+  return 'S/ ' + n.toFixed(2);
+}
+
+class Component extends DCLogic {
+  state = {
+    category: 'todas',
+    sort: 'destacados',
+    cart: {},
+    cartOpen: false,
+    checkoutOpen: false,
+    orderPlaced: false,
+    orderNumber: null,
+    form: { name: '', phone: '', deliveryType: 'lima', address: '', payment: 'yape' },
+    errors: {},
+    selectedProductId: null,
+    detailQty: 1
+  };
+
+  viewProduct = (id) => { this.setState({ selectedProductId: id, detailQty: 1 }); window.scrollTo(0, 0); };
+  backToCatalog = () => { this.setState({ selectedProductId: null }); window.scrollTo(0, 0); };
+  increaseDetailQty = () => this.setState((s) => ({ detailQty: s.detailQty + 1 }));
+  decreaseDetailQty = () => this.setState((s) => ({ detailQty: Math.max(1, s.detailQty - 1) }));
+  addSelectedToCart = () => {
+    const { selectedProductId, detailQty } = this.state;
+    this.setState((s) => ({ cart: { ...s.cart, [selectedProductId]: (s.cart[selectedProductId] || 0) + detailQty } }));
+  };
+
+  setCategory = (cat) => this.setState({ category: cat });
+  onSortChange = (e) => this.setState({ sort: e.target.value });
+
+  addToCart = (id) => this.setState((s) => ({ cart: { ...s.cart, [id]: (s.cart[id] || 0) + 1 } }));
+  increaseQty = (id) => this.addToCart(id);
+  decreaseQty = (id) => this.setState((s) => {
+    const cart = { ...s.cart };
+    const q = (cart[id] || 0) - 1;
+    if (q <= 0) delete cart[id]; else cart[id] = q;
+    return { cart };
+  });
+  removeFromCart = (id) => this.setState((s) => {
+    const cart = { ...s.cart };
+    delete cart[id];
+    return { cart };
+  });
+
+  toggleCart = () => this.setState((s) => ({ cartOpen: !s.cartOpen }));
+  closeCart = () => this.setState({ cartOpen: false });
+
+  openCheckout = () => this.setState({ checkoutOpen: true });
+  closeCheckout = () => this.setState({
+    checkoutOpen: false,
+    orderPlaced: false,
+    form: { name: '', phone: '', deliveryType: 'lima', address: '', payment: 'yape' },
+    errors: {}
+  });
+
+  updateForm = (field, value) => this.setState((s) => ({
+    form: { ...s.form, [field]: value },
+    errors: { ...s.errors, [field]: null }
+  }));
+
+  onNameChange = (e) => this.updateForm('name', e.target.value);
+  onPhoneChange = (e) => this.updateForm('phone', e.target.value);
+  onAddressChange = (e) => this.updateForm('address', e.target.value);
+
+  setDelivery = (type) => this.setState((s) => {
+    const payment = (type !== 'lima' && s.form.payment === 'contraentrega') ? 'yape' : s.form.payment;
+    return { form: { ...s.form, deliveryType: type, payment }, errors: { ...s.errors, address: null } };
+  });
+  onDeliveryLima = () => this.setDelivery('lima');
+  onDeliveryProvincia = () => this.setDelivery('provincia');
+  onDeliveryRecojo = () => this.setDelivery('recojo');
+
+  setPayment = (p) => this.updateForm('payment', p);
+  onPaymentYape = () => this.setPayment('yape');
+  onPaymentTarjeta = () => this.setPayment('tarjeta');
+  onPaymentContraentrega = () => this.setPayment('contraentrega');
+
+  submitOrder = () => {
+    const { form } = this.state;
+    const errors = {};
+    if (!form.name.trim()) errors.name = 'Ingresa tu nombre completo.';
+    if (!form.phone.trim() || form.phone.trim().length < 6) errors.phone = 'Ingresa un teléfono válido.';
+    if (form.deliveryType !== 'recojo' && !form.address.trim()) {
+      errors.address = form.deliveryType === 'lima' ? 'Ingresa tu dirección.' : 'Ingresa agencia y ciudad.';
+    }
+    if (Object.keys(errors).length > 0) {
+      this.setState({ errors });
+      return;
+    }
+    const orderNumber = 'AXL-' + Math.floor(1000 + Math.random() * 9000);
+    this.setState({ orderPlaced: true, orderNumber, cart: {} });
+  };
+
+  renderVals() {
+    const { category, sort, cart, cartOpen, checkoutOpen, orderPlaced, orderNumber, form, errors, selectedProductId, detailQty } = this.state;
+    const catMetaAll = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
+
+    let list = PRODUCTS.filter((p) => category === 'todas' || p.category === category);
+    if (sort === 'precio-asc') list = [...list].sort((a, b) => a.price - b.price);
+    if (sort === 'precio-desc') list = [...list].sort((a, b) => b.price - a.price);
+
+    const filteredProducts = list.map((p) => ({
+      ...p,
+      priceLabel: formatPEN(p.price),
+      addLabel: cart[p.id] ? `En carrito (${cart[p.id]})` : 'Agregar',
+      addBg: cart[p.id] ? '#F7DEE1' : '#D9636B',
+      addColor: cart[p.id] ? '#B94A57' : '#fff',
+      onAdd: () => this.addToCart(p.id),
+      onView: () => this.viewProduct(p.id),
+      categoryColor: catMetaAll[p.category].color,
+      categoryEmoji: catMetaAll[p.category].emoji
+    }));
+
+    let selectedProduct = null;
+    let relatedProducts = [];
+    if (selectedProductId != null) {
+      const base = PRODUCTS.find((p) => p.id === selectedProductId);
+      if (base) {
+        selectedProduct = {
+          ...base,
+          priceLabel: formatPEN(base.price),
+          subtotalLabel: formatPEN(base.price * detailQty),
+          categoryColor: catMetaAll[base.category].color,
+          categoryEmoji: catMetaAll[base.category].emoji
+        };
+        relatedProducts = PRODUCTS.filter((p) => p.category === base.category && p.id !== base.id)
+          .slice(0, 3)
+          .map((p) => ({
+            ...p,
+            priceLabel: formatPEN(p.price),
+            categoryColor: catMetaAll[p.category].color,
+            categoryEmoji: catMetaAll[p.category].emoji,
+            onView: () => this.viewProduct(p.id)
+          }));
+      }
+    }
+
+    const categoryCards = CATEGORIES.map((c) => ({
+      ...c,
+      count: PRODUCTS.filter((p) => p.category === c.id).length,
+      onClick: () => this.setCategory(c.id)
+    }));
+
+    const chipDefs = [{ id: 'todas', label: 'Todas' }, ...CATEGORIES];
+    const filterChips = chipDefs.map((c) => {
+      const active = category === c.id;
+      return {
+        label: c.label,
+        onClick: () => this.setCategory(c.id),
+        bg: active ? '#D9636B' : '#fff',
+        color: active ? '#fff' : '#2E2A2E',
+        borderColor: active ? '#D9636B' : '#ECE3DA'
+      };
+    });
+
+    const cartIds = Object.keys(cart);
+    const cartEntries = cartIds.map((idStr) => {
+      const id = Number(idStr);
+      const product = PRODUCTS.find((p) => p.id === id);
+      const qty = cart[id];
+      return {
+        id,
+        name: product.name,
+        priceLabel: formatPEN(product.price),
+        qty,
+        lineTotalLabel: formatPEN(product.price * qty),
+        onIncrease: () => this.increaseQty(id),
+        onDecrease: () => this.decreaseQty(id),
+        onRemove: () => this.removeFromCart(id)
+      };
+    });
+
+    const subtotal = cartEntries.reduce((sum, e) => sum + Number(e.lineTotalLabel.replace('S/ ', '')), 0);
+    const cartCount = cartEntries.reduce((sum, e) => sum + e.qty, 0);
+    const cartEmpty = cartEntries.length === 0;
+
+    const shippingCost = form.deliveryType === 'lima' ? 10 : form.deliveryType === 'provincia' ? 15 : 0;
+    const total = subtotal + shippingCost;
+
+    const showAddressField = form.deliveryType !== 'recojo';
+    const addressLabel = form.deliveryType === 'lima' ? 'Dirección de entrega (Lima)' : 'Agencia y ciudad (Olva/Shalom)';
+    const addressPlaceholder = form.deliveryType === 'lima' ? 'Av. Ejemplo 123, Surco' : 'Agencia Olva - Arequipa';
+
+    const contraentregaDisabled = form.deliveryType !== 'lima';
+
+    const paymentLabels = {
+      yape: 'Yape/Plin: recibirás el número y QR por WhatsApp para confirmar tu pago.',
+      tarjeta: 'Tarjeta: te enviaremos el link seguro de pago por WhatsApp.',
+      contraentrega: 'Contraentrega: pagas en efectivo al recibir tu pedido en Lima.'
+    };
+
+    return {
+      showCatalogView: selectedProductId == null,
+      showProductPage: selectedProductId != null,
+      selectedProduct,
+      relatedProducts,
+      detailQty,
+      backToCatalog: this.backToCatalog,
+      increaseDetailQty: this.increaseDetailQty,
+      decreaseDetailQty: this.decreaseDetailQty,
+      addSelectedToCart: this.addSelectedToCart,
+      categoryCards,
+      filterChips,
+      filteredProducts,
+      noResults: filteredProducts.length === 0,
+      sort,
+      onSortChange: this.onSortChange,
+      cartOpen,
+      cartTransform: cartOpen ? 'translateX(0)' : 'translateX(100%)',
+      cartPointerEvents: cartOpen ? 'auto' : 'none',
+      cartOverlayOpacity: cartOpen ? 1 : 0,
+      toggleCart: this.toggleCart,
+      closeCart: this.closeCart,
+      cartCount,
+      cartEmpty,
+      cartEntries,
+      subtotalLabel: formatPEN(subtotal),
+      shippingLabel: form.deliveryType === 'recojo' ? 'Gratis' : formatPEN(shippingCost),
+      totalLabel: formatPEN(total),
+      checkoutBtnBg: cartEmpty ? '#D9C7B8' : '#D9636B',
+      checkoutBtnCursor: cartEmpty ? 'not-allowed' : 'pointer',
+      openCheckout: cartEmpty ? () => {} : this.openCheckout,
+
+      checkoutOpen,
+      closeCheckout: this.closeCheckout,
+      orderPlaced,
+      orderNumber,
+      showCheckoutForm: !orderPlaced,
+      paymentInstructions: paymentLabels[form.payment] || '',
+
+      form,
+      errors,
+      nameBorder: errors.name ? '#D9636B' : '#ECE3DA',
+      phoneBorder: errors.phone ? '#D9636B' : '#ECE3DA',
+      addressBorder: errors.address ? '#D9636B' : '#ECE3DA',
+      onNameChange: this.onNameChange,
+      onPhoneChange: this.onPhoneChange,
+      onAddressChange: this.onAddressChange,
+
+      deliveryIsLima: form.deliveryType === 'lima',
+      deliveryIsProvincia: form.deliveryType === 'provincia',
+      deliveryIsRecojo: form.deliveryType === 'recojo',
+      onDeliveryLima: this.onDeliveryLima,
+      onDeliveryProvincia: this.onDeliveryProvincia,
+      onDeliveryRecojo: this.onDeliveryRecojo,
+
+      showAddressField,
+      addressLabel,
+      addressPlaceholder,
+
+      paymentIsYape: form.payment === 'yape',
+      paymentIsTarjeta: form.payment === 'tarjeta',
+      paymentIsContraentrega: form.payment === 'contraentrega',
+      onPaymentYape: this.onPaymentYape,
+      onPaymentTarjeta: this.onPaymentTarjeta,
+      onPaymentContraentrega: this.onPaymentContraentrega,
+      contraentregaDisabled,
+      contraentregaCursor: contraentregaDisabled ? 'not-allowed' : 'pointer',
+      contraentregaOpacity: contraentregaDisabled ? 0.45 : 1,
+
+      paymentBadges: ['Yape', 'Plin', 'Visa', 'Mastercard', 'Olva Courier', 'Shalom']
+    };
+  }
+}
+</script>
+</body>
+</html>

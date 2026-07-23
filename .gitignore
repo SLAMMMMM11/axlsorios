@@ -1,0 +1,9 @@
+node_modules/
+.env*
+!.env.example
+.dev.vars
+.open-next/
+.next/
+
+# MCP config con tokens - NO subir
+.mcp.json
