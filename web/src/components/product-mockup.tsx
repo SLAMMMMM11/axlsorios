@@ -3,20 +3,35 @@
 import { useEffect, useRef } from "react";
 
 export type MockupVariant = "mug" | "frame" | "pen";
+export type CustomFont = "playfair" | "cinzel" | "dancing" | "sans";
+export type CustomColor = "gold" | "dark" | "coral";
 
-// Mockups dibujados en canvas (gratis, fieles a la foto, sin IA):
-//  - mug: envuelve la foto sobre la superficie cilíndrica de una taza
-//  - frame: la foto dentro de un cuadro enmarcado + dedicatoria
-//  - pen: la dedicatoria grabada sobre un lapicero (los lapiceros no llevan foto)
+const FONT_MAP: Record<CustomFont, string> = {
+	playfair: "var(--font-playfair), 'Playfair Display', Georgia, serif",
+	cinzel: "var(--font-cinzel), 'Cinzel', 'Times New Roman', serif",
+	dancing: "var(--font-dancing), 'Dancing Script', 'Brush Script MT', cursive",
+	sans: "var(--font-nunito-sans), system-ui, sans-serif",
+};
+
+const COLOR_MAP: Record<CustomColor, string> = {
+	gold: "#C9A96A",
+	dark: "#241F23",
+	coral: "#D9636B",
+};
+
 export function ProductMockup({
 	variant,
 	photoUrl,
 	text,
+	font = "playfair",
+	color = "dark",
 	className = "",
 }: {
 	variant: MockupVariant;
 	photoUrl?: string | null;
 	text?: string | null;
+	font?: CustomFont;
+	color?: CustomColor;
 	className?: string;
 }) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -28,6 +43,9 @@ export function ProductMockup({
 		if (!ctx) return;
 		const W = canvas.width;
 		const H = canvas.height;
+
+		const fontCss = FONT_MAP[font] || FONT_MAP.playfair;
+		const colorHex = COLOR_MAP[color] || COLOR_MAP.dark;
 
 		function roundRect(x: number, y: number, w: number, h: number, r: number) {
 			ctx!.beginPath();
@@ -55,10 +73,10 @@ export function ProductMockup({
 
 		function fitText(t: string, cx: number, cy: number, maxW: number, size: number) {
 			ctx!.save();
-			ctx!.fillStyle = "#241f23";
+			ctx!.fillStyle = colorHex;
 			ctx!.textAlign = "center";
 			ctx!.textBaseline = "middle";
-			ctx!.font = `700 ${size}px Georgia, 'Playfair Display', serif`;
+			ctx!.font = `700 ${size}px ${fontCss}`;
 			if (ctx!.measureText(t).width > maxW && t.includes(" ")) {
 				const words = t.split(" ");
 				let l1 = "", l2 = "";
@@ -262,7 +280,7 @@ export function ProductMockup({
 		} else {
 			render(null);
 		}
-	}, [variant, photoUrl, text]);
+	}, [variant, photoUrl, text, font, color]);
 
 	return (
 		<canvas

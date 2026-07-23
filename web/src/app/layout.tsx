@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Nunito_Sans, JetBrains_Mono } from "next/font/google";
+import { Playfair_Display, Nunito_Sans, JetBrains_Mono, Dancing_Script, Cinzel } from "next/font/google";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -18,6 +18,18 @@ const jetbrainsMono = JetBrains_Mono({
 	variable: "--font-jetbrains-mono",
 	subsets: ["latin"],
 	weight: ["400"],
+});
+
+const dancingScript = Dancing_Script({
+	variable: "--font-dancing",
+	subsets: ["latin"],
+	weight: ["600", "700"],
+});
+
+const cinzel = Cinzel({
+	variable: "--font-cinzel",
+	subsets: ["latin"],
+	weight: ["600", "700"],
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://demo.axlsorios.workers.dev";
@@ -52,7 +64,7 @@ export default function RootLayout({
 	return (
 		<html lang="es-PE">
 			<body
-				className={`${playfair.variable} ${nunitoSans.variable} ${jetbrainsMono.variable} antialiased`}
+				className={`${playfair.variable} ${nunitoSans.variable} ${jetbrainsMono.variable} ${dancingScript.variable} ${cinzel.variable} antialiased`}
 			>
 				{children}
 			</body>
