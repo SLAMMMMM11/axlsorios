@@ -6,6 +6,7 @@ import { useStore } from "./store-provider";
 
 const NAV = [
 	{ label: "Inicio", href: "/#top" },
+	{ label: "Tazas ☕", href: "/tazas" },
 	{ label: "Catálogo", href: "/#catalogo" },
 	{ label: "Nosotros", href: "/#nosotros" },
 	{ label: "Contacto", href: "/#contacto" },

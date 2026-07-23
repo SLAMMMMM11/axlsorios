@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { useStore } from "./store-provider";
 import { ProductCard } from "./product-card";
+import { TazasShowcase } from "./tazas-showcase";
+import { CorporateShowcase } from "./corporate-showcase";
 
 type Sort = "destacados" | "asc" | "desc";
 
@@ -77,6 +79,9 @@ export function Storefront() {
 				</div>
 			</section>
 
+			{/* Sección Destacada de Tazas con Fotos Reales Extraídas */}
+			<TazasShowcase />
+
 			{/* Catálogo */}
 			<section id="catalogo" className="mx-auto max-w-[1280px] px-5 py-8">
 				<div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -138,6 +143,9 @@ export function Storefront() {
 					</div>
 				)}
 			</section>
+
+			{/* Sección de Clientes Corporativos & Trabajos Reales */}
+			<CorporateShowcase />
 		</>
 	);
 }
